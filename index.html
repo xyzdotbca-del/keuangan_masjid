@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard Keuangan Masjid</title>
+<style>
+:root{--bg:#f8f5ea;--card:#fff;--ink:#1b2b23;--mut:#6a7a72;--line:#ebe5d0;--au:#c9a227;--g:#0b5d3b;--in:#13a063;--out:#e5484d;--tint:#e6f5ee;--tintr:#fdecec;--sb:#0b5d3b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1512;--card:#16211b;--ink:#e6efe9;--mut:#95a69c;--line:#26352d;--tint:#17382a;--tintr:#3a1c1e;--sb:#07301f;--g:#3ccf8e}}
+:root[data-theme="dark"]{--bg:#0e1512;--card:#16211b;--ink:#e6efe9;--mut:#95a69c;--line:#26352d;--tint:#17382a;--tintr:#3a1c1e;--sb:#07301f;--g:#3ccf8e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,#0b5d3b,#07301f);border-right:3px solid #c9a227;color:#e8f5ee;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#f1d98a,#c9a227);display:grid;place-items:center;font-size:19px}
+.brand b{display:block;font-size:15px}.brand small{opacity:.7;font-size:11px}
+nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:9px;color:inherit;text-decoration:none;margin-bottom:3px;font-size:13.5px}
+nav a:hover{background:rgba(255,255,255,.08)}nav a.on{background:linear-gradient(135deg,#f1d98a,#c9a227);color:#0b3d27;font-weight:700}
+nav h6{margin:16px 12px 6px;font-size:10.5px;letter-spacing:.1em;opacity:.6}
+main{padding:22px 26px 40px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:22px;color:var(--g)}.top p{margin:2px 0 0;color:var(--mut)}
+select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--au);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.stat{display:flex;justify-content:space-between;align-items:center}
+.stat small{color:var(--mut);font-weight:600;font-size:12px}.stat b{display:block;font-size:22px;margin-top:6px}
+.ico{width:40px;height:40px;border-radius:10px;background:rgba(201,162,39,.16);display:grid;place-items:center;font-size:18px}
+.ico.r{background:var(--tintr)}
+.grid{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-bottom:16px}
+.card h3{margin:0 0 14px;font-size:15px;color:var(--g)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:190px;padding-top:6px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bars{display:flex;align-items:flex-end;gap:3px;height:100%;width:100%;justify-content:center}
+.bar{width:38%;max-width:16px;border-radius:4px 4px 0 0;min-height:2px}
+.bar.i{background:var(--in)}.bar.o{background:var(--out)}
+.lbl{display:flex;gap:8px;margin-top:6px}.lbl span{flex:1;text-align:center;font-size:10.5px;color:var(--mut)}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:10px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.cat{margin-bottom:11px}.cat div{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.track{height:7px;background:var(--line);border-radius:9px;overflow:hidden}.track i{display:block;height:100%;border-radius:9px}
+.sub{font-size:11px;letter-spacing:.06em;color:var(--mut);margin:12px 0 8px;font-weight:700}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--mut);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;white-space:nowrap}
+.chip{padding:2px 9px;border-radius:99px;font-size:11px;font-weight:600}
+.chip.i{background:var(--tint);color:var(--in)}.chip.o{background:var(--tintr);color:var(--out)}
+.pos{color:var(--in);font-weight:600}.neg{color:var(--out);font-weight:600}
+.empty{color:var(--mut);padding:20px;text-align:center}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:22px}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr}
+ aside{position:static;height:auto;padding:12px}
+ .brand{padding-bottom:10px}nav{display:flex;gap:6px;overflow-x:auto}nav h6{display:none}nav a{white-space:nowrap;margin:0}
+ main{padding:16px 14px 30px}.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}
+ .stat b{font-size:17px}.ico{width:34px;height:34px}
+}
+</style></head>
+<body>
+<div class="app">
+ <aside>
+  <div class="brand"><div class="logo">🕌</div><div><b id="nm">Masjid</b><small>Transparansi Keuangan</small></div></div>
+  <nav>
+   <h6>KEUANGAN</h6>
+   <a href="#ringkasan" data-v="ringkasan">📊 Dashboard</a>
+   <a href="#pemasukan" data-v="pemasukan">📥 Pemasukan</a>
+   <a href="#pengeluaran" data-v="pengeluaran">📤 Pengeluaran</a>
+   <a href="#transaksi" data-v="transaksi">🧾 Semua Transaksi</a>
+  </nav>
+ </aside>
+ <main id="main"><p class="empty">Memuat data…</p></main>
+</div>
+<script>
+(function(){
+var MS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function rp(n){return 'Rp '+Math.round(n).toLocaleString('id-ID')}
+function tgl(s){var p=s.split('-');return +p[2]+' '+MS[+p[1]-1]+' '+p[0]}
+var D,Y,V='ringkasan',Q='';
+function demo(){var a=[['2026-01-02','Pemasukan','Infaq Jumat','Infaq Jumat pekan 1',1250000],['2026-01-05','Pengeluaran','Listrik & Air','Tagihan listrik',450000],['2026-01-09','Pemasukan','Infaq Jumat','Infaq Jumat pekan 2',1480000],['2026-01-15','Pengeluaran','Honor Imam & Muadzin','Honor bulan Januari',1500000],['2026-02-06','Pemasukan','Donasi & Sedekah','Hamba Allah',2000000],['2026-02-10','Pengeluaran','Peralatan & Perlengkapan','Alat kebersihan',300000],['2026-03-13','Pemasukan','Infaq Jumat','Infaq Jumat',1320000],['2026-03-20','Pengeluaran','Kegiatan & Pengajian','Konsumsi pengajian',600000],['2026-04-03','Pemasukan','Zakat Mal','Hamba Allah',3000000],['2026-04-08','Pengeluaran','Santunan Sosial','Santunan anak yatim',1000000],['2026-05-08','Pemasukan','Infaq Jumat','Infaq Jumat',1410000],['2026-06-12','Pengeluaran','Perawatan Bangunan','Perbaikan atap',2200000]];
+ return {nama:'Masjid Al-Ikhlas',saldoAwal:5000000,tampilKet:true,demo:true,tx:a.map(function(r){return {t:r[0],j:r[1],k:r[2],ket:r[3],n:r[4]}})}}
+/* ===== PENGATURAN (ubah di sini) ===== */
+var CFG={
+ nama:'Masjid An-Nur Jatibaru Tanjung Bintang',
+ saldoAwal:13927000,     /* isi sama dengan Saldo awal di tab Dashboard (angka saja) */
+ tampilKet:true,         /* false = sembunyikan kolom Keterangan */     csvUrl:'https://docs.google.com/spreadsheets/d/e/2PACX-1vTlyEXDGMqKJmLiqU_w7syH1MO6qMiOEfbbJhTNnDqgj5DfX5Xz05vEHtOMiD1gu22yq-FevOp6uqnY/pub?gid=608203100&single=true&output=csv'               /* tempel link CSV hasil "Publikasikan ke web" di sini */
+};
+function csv(t){var r=[],row=[],c='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){row.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(c);r.push(row);row=[];c=''}else c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
+function z2(n){return ('0'+n).slice(-2)}
+function pd(s){s=(s||'').trim();var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+z2(m[2])+'-'+z2(m[3]);m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);if(m)return m[3]+'-'+z2(m[2])+'-'+z2(m[1]);return null}
+function load(){
+ if(!CFG.csvUrl){init(demo());return}
+ var u=CFG.csvUrl+(CFG.csvUrl.indexOf('?')>-1?'&':'?')+'t='+Date.now();
+ fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){
+  var rows=csv(t),tx=[];
+  for(var i=1;i<rows.length;i++){var r=rows[i],d=pd(r[0]),n=Number(String(r[4]||'').replace(/[^0-9-]/g,''));
+   if(!d||!n||(r[1]!=='Pemasukan'&&r[1]!=='Pengeluaran'))continue;
+   tx.push({t:d,j:r[1],k:r[2]||'-',ket:CFG.tampilKet?(r[3]||''):'',n:n})}
+  init({nama:CFG.nama,saldoAwal:CFG.saldoAwal,tampilKet:CFG.tampilKet,tx:tx});
+ }).catch(function(e){$('#main').innerHTML='<p class="empty">Gagal memuat data ('+esc(e.message)+'). Pastikan link CSV sudah benar dan Sheets sudah dipublikasikan ke web.</p>'});
+}
+function init(d){
+ D=d;D.tx.sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:0});
+ $('#nm').textContent=D.nama;document.title='Keuangan '+D.nama;
+ var ys=D.tx.map(function(x){return x.t.slice(0,4)});
+ Y=D.demo&&ys.length?ys.sort().pop():String(new Date().getFullYear());
+ route();render();
+}
+function route(){var h=location.hash.slice(1);V=['ringkasan','pemasukan','pengeluaran','transaksi'].indexOf(h)>-1?h:'ringkasan'}
+window.addEventListener('hashchange',function(){route();render()});
+function sum(l,j){return l.filter(function(x){return !j||x.j===j}).reduce(function(s,x){return s+x.n},0)}
+function years(){var s={};D.tx.forEach(function(x){s[x.t.slice(0,4)]=1});s[Y]=1;return Object.keys(s).sort().reverse()}
+function head(title,desc){
+ var o=years().map(function(y){return '<option'+(y===Y?' selected':'')+'>'+y+'</option>'}).join('');
+ return '<div class="top"><div><h1>'+title+'</h1><p>'+desc+'</p></div><select id="yr" aria-label="Tahun">'+o+'</select></div>'
+}
+function cardH(l,v,i,r,cls){return '<div class="card stat"><div><small>'+l+'</small><b class="'+(cls||'')+'">'+v+'</b></div><div class="ico'+(r?' r':'')+'">'+i+'</div></div>'}
+function render(){
+ document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===V)});
+ var m=$('#main'),inY=D.tx.filter(function(x){return x.t.slice(0,4)===Y});
+ var pin=sum(inY,'Pemasukan'),pout=sum(inY,'Pengeluaran'),sur=pin-pout;
+ var saldo=D.saldoAwal+sum(D.tx,'Pemasukan')-sum(D.tx,'Pengeluaran');
+ var h='';
+ if(V==='ringkasan'){
+  h=head('Dashboard','Ringkasan keuangan masjid tahun '+Y)
+  +'<div class="cards">'+cardH('Saldo Kas',rp(saldo),'💰')+cardH('Total Pemasukan',rp(pin),'📥')+cardH('Total Pengeluaran',rp(pout),'📤',1)+cardH(sur>=0?'Surplus':'Defisit',rp(Math.abs(sur)),'📈',sur<0,sur>=0?'pos':'neg')+'</div>';
+  var mi=[],mo=[],mx=1;for(var i=0;i<12;i++){var l=inY.filter(function(x){return +x.t.slice(5,7)===i+1});mi.push(sum(l,'Pemasukan'));mo.push(sum(l,'Pengeluaran'))}
+  mx=Math.max.apply(null,mi.concat(mo).concat([1]));
+  var ch='',lb='';for(i=0;i<12;i++){ch+='<div class="col" title="'+MS[i]+': masuk '+rp(mi[i])+' / keluar '+rp(mo[i])+'"><div class="bars"><div class="bar i" style="height:'+(mi[i]/mx*100)+'%"></div><div class="bar o" style="height:'+(mo[i]/mx*100)+'%"></div></div></div>';lb+='<span>'+MS[i]+'</span>'}
+  h+='<div class="grid"><div class="card"><h3>Pemasukan vs Pengeluaran per Bulan</h3><div class="chart">'+ch+'</div><div class="lbl">'+lb+'</div><div class="leg"><span><i style="background:var(--in)"></i>Pemasukan</span><span><i style="background:var(--out)"></i>Pengeluaran</span></div></div>'
+  +'<div class="card"><h3>Rincian Kategori</h3>'+cats(inY,'Pemasukan','var(--in)',pin)+cats(inY,'Pengeluaran','var(--out)',pout)+'</div></div>'
+  +'<div class="card"><h3>Transaksi Terbaru</h3>'+tbl(D.tx.slice().reverse().slice(0,8))+'</div>';
+  m.innerHTML=h;
+ }else{
+  var t={pemasukan:['Pemasukan','Seluruh dana masuk'],pengeluaran:['Pengeluaran','Seluruh dana keluar'],transaksi:['Semua Transaksi','Riwayat pemasukan dan pengeluaran']}[V];
+  m.innerHTML=head(t[0],t[1]+' tahun '+Y)+'<div class="card"><div style="margin-bottom:12px"><input id="q" placeholder="Cari kategori atau keterangan…" style="width:100%;max-width:340px"></div><div id="rows"></div></div>';
+  $('#q').value=Q;$('#q').addEventListener('input',function(){Q=this.value;rows()});rows();
+ }
+ $('#yr').addEventListener('change',function(){Y=this.value;render()});
+ m.insertAdjacentHTML('beforeend','<div class="foot">'+(D.demo?'Tampilan contoh dengan data fiktif. ':'')+'Data diperbarui otomatis dari buku kas '+esc(D.nama)+'.</div>');
+}
+function cats(l,j,col,tot){
+ var o={};l.filter(function(x){return x.j===j}).forEach(function(x){o[x.k]=(o[x.k]||0)+x.n});
+ var k=Object.keys(o).sort(function(a,b){return o[b]-o[a]});
+ var s='<div class="sub">'+j.toUpperCase()+'</div>';
+ if(!k.length)return s+'<div class="empty">Belum ada data</div>';
+ return s+k.slice(0,6).map(function(c){return '<div class="cat"><div><span>'+esc(c)+'</span><b>'+rp(o[c])+'</b></div><div class="track"><i style="width:'+(o[c]/tot*100)+'%;background:'+col+'"></i></div></div>'}).join('');
+}
+function tbl(l){
+ if(!l.length)return '<div class="empty">Belum ada transaksi</div>';
+ var k=D.tampilKet;
+ return '<div class="tw"><table><thead><tr><th>Tanggal</th><th>Kategori</th>'+(k?'<th>Keterangan</th>':'')+'<th>Jenis</th><th class="n">Jumlah</th></tr></thead><tbody>'
+ +l.map(function(x){var i=x.j==='Pemasukan';return '<tr><td>'+tgl(x.t)+'</td><td>'+esc(x.k)+'</td>'+(k?'<td>'+esc(x.ket)+'</td>':'')+'<td><span class="chip '+(i?'i':'o')+'">'+esc(x.j)+'</span></td><td class="n '+(i?'pos':'neg')+'">'+(i?'+':'-')+rp(x.n)+'</td></tr>'}).join('')+'</tbody></table></div>';
+}
+function rows(){
+ var l=D.tx.filter(function(x){return x.t.slice(0,4)===Y&&(V==='transaksi'||x.j.toLowerCase()===V)});
+ var q=Q.trim().toLowerCase();if(q)l=l.filter(function(x){return (x.k+' '+(D.tampilKet?x.ket:'')).toLowerCase().indexOf(q)>-1});
+ $('#rows').innerHTML=tbl(l.slice().reverse())+(V!=='transaksi'&&l.length?'<p style="text-align:right;margin:12px 4px 0"><b>Total: '+rp(sum(l))+'</b></p>':'');
+}
+load();
+})();
+</script>
+</body></html>
