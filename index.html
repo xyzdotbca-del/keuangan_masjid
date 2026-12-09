@@ -11,9 +11,10 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
 aside{background:linear-gradient(180deg,#0b5d3b,#07301f);border-right:3px solid #c9a227;color:#e8f5ee;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
-.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#f1d98a,#c9a227);display:grid;place-items:center;font-size:19px}
-.brand b{display:block;font-size:15px}.brand small{opacity:.7;font-size:11px}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:6px 8px 20px}
+.logo{width:96px;height:96px;border-radius:18px;background:linear-gradient(135deg,#f1d98a,#c9a227);display:grid;place-items:center;font-size:44px;overflow:hidden}
+.brand b{display:block;font-size:16px;line-height:1.3}.brand small{opacity:.7;font-size:11px}
+@media (max-width:860px){.logo{width:64px;height:64px;font-size:30px}}
 nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:9px;color:inherit;text-decoration:none;margin-bottom:3px;font-size:13.5px}
 nav a:hover{background:rgba(255,255,255,.08)}nav a.on{background:linear-gradient(135deg,#f1d98a,#c9a227);color:#0b3d27;font-weight:700}
 nav h6{margin:16px 12px 6px;font-size:10.5px;letter-spacing:.1em;opacity:.6}
