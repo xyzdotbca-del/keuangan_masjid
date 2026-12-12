@@ -128,7 +128,7 @@ function render(){
   var mi=[],mo=[],mx=1;for(var i=0;i<12;i++){var l=inY.filter(function(x){return +x.t.slice(5,7)===i+1});mi.push(sum(l,'Pemasukan'));mo.push(sum(l,'Pengeluaran'))}
   mx=Math.max.apply(null,mi.concat(mo).concat([1]));
   var ch='',lb='';for(i=0;i<12;i++){ch+='<div class="col" title="'+MS[i]+': masuk '+rp(mi[i])+' / keluar '+rp(mo[i])+'"><div class="bars"><div class="bar i" style="height:'+(mi[i]/mx*100)+'%"></div><div class="bar o" style="height:'+(mo[i]/mx*100)+'%"></div></div></div>';lb+='<span>'+MS[i]+'</span>'}
-  h+='<div class="grid"><div class="card"><h3>Pemasukan vs Pengeluaran per Bulan</h3><div class="chart">'+ch+'</div><div class="lbl">'+lb+'</div><div class="leg"><span><i style="background:var(--in)"></i>Pemasukan</span><span><i style="background:var(--out)"></i>Pengeluaran</span></div></div>'
+  h+='<div class="grid"><div class="card"><h3>Pemasukan dan Pengeluaran per Bulan</h3><div class="chart">'+ch+'</div><div class="lbl">'+lb+'</div><div class="leg"><span><i style="background:var(--in)"></i>Pemasukan</span><span><i style="background:var(--out)"></i>Pengeluaran</span></div></div>'
   +'<div class="card"><h3>Rincian Kategori</h3>'+cats(inY,'Pemasukan','var(--in)',pin)+cats(inY,'Pengeluaran','var(--out)',pout)+'</div></div>'
   +'<div class="card"><h3>Transaksi Terbaru</h3>'+tbl(D.tx.slice().reverse().slice(0,8))+'</div>';
   m.innerHTML=h;
